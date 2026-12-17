@@ -25,7 +25,7 @@
 <meta name="description" content="Data Visualization (DOTE 2023, 1052236243): units, exercises with sample code, outcomes and assessment for Diploma in Computer Engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0c1020;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--tx:#eef1ff;--mu:#a3a9cc;--a:#2dd4bf;--b:#fbbf24;--c:#fb7185;--d:#8b7cff;--code:#070a16;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
@@ -161,6 +161,81 @@ main{padding-bottom:88px}
 #bt{bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}
 .hero{padding:24px 0}
 h2{margin-top:56px}
+}
+</style>
+<style id="upcss">
+/* ===== v2 upgrade: fonts, motion, diagrams ===== */
+:root{--fh:"Outfit","Bricolage Grotesque",system-ui,sans-serif;--fb:"Inter","Bricolage Grotesque",system-ui,sans-serif;--fs:"PT Serif",Georgia,serif;--fm:"JetBrains Mono",ui-monospace,Consolas,monospace}
+h1,h2,h3,.nav b,.card h3,.kick,#dvsum b{font-family:var(--fh)}
+pre,code,kbd,.mono{font-family:var(--fm)}
+#pg .slide{font-family:var(--fb)}
+#pg .slide h2,#pg .kick,#pg .tab,#pg .pgs h6,#pg .sb h5{font-family:var(--fh)}
+#pg .sb pre,#pg .slide pre,#pg .copy{font-family:var(--fm)}
+#pg{--dg1:#2dd4bf;--dg2:#fbbf24;--dg3:#fb7185;--dg4:#8b7cff;--dg5:#60a5fa;--dgt:#d9e2fb;--dgm:#9db0e0;--dgl:#7f93c9;--dgf:rgba(255,255,255,.05)}
+:root[data-theme="light"] #pg{--dg1:#0d9488;--dg2:#d97706;--dg3:#e11d48;--dg4:#6d4df0;--dg5:#2563eb;--dgt:#2b2a3d;--dgm:#5c5646;--dgl:#8a7a5a;--dgf:rgba(120,90,30,.06)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #pg{--dg1:#0d9488;--dg2:#d97706;--dg3:#e11d48;--dg4:#6d4df0;--dg5:#2563eb;--dgt:#2b2a3d;--dgm:#5c5646;--dgl:#8a7a5a;--dgf:rgba(120,90,30,.06)}}
+/* progress bar + new buttons */
+#pg .tprog{height:4px;background:var(--p-bd2);flex:none}#pg .tprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac,#2dd4bf),var(--am));transition:width .5s cubic-bezier(.2,.8,.2,1);border-radius:0 4px 4px 0}
+#pg .ctl .on{background:var(--am);border-color:var(--am);color:#1a1200;font-weight:700}
+#pg #pauto.run{animation:dbeat 1.6s ease-in-out infinite}
+@keyframes dbeat{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--am) 25%,transparent)}}
+/* 4 slide transitions */
+#pg .slide.n0{animation:tn0 .6s cubic-bezier(.2,.8,.2,1)}#pg .slide.p0{animation:tp0 .6s cubic-bezier(.2,.8,.2,1)}
+#pg .slide.n1{animation:tn1 .55s cubic-bezier(.2,.8,.2,1)}#pg .slide.p1{animation:tn1 .55s cubic-bezier(.2,.8,.2,1)}
+#pg .slide.n2{animation:tn2 .55s cubic-bezier(.2,.8,.2,1)}#pg .slide.p2{animation:tn2 .55s cubic-bezier(.2,.8,.2,1)}
+#pg .slide.n3{animation:tn3 .6s cubic-bezier(.2,.8,.2,1)}#pg .slide.p3{animation:tp3 .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tn0{from{opacity:0;transform:translateX(90px) rotateY(-28deg) scale(.92)}}
+@keyframes tp0{from{opacity:0;transform:translateX(-90px) rotateY(28deg) scale(.92)}}
+@keyframes tn1{from{opacity:0;transform:translateY(60px) scale(.96)}}
+@keyframes tn2{from{opacity:0;transform:scale(.82)}}
+@keyframes tn3{from{opacity:0;transform:perspective(900px) rotateX(-22deg) translateY(-30px)}}
+@keyframes tp3{from{opacity:0;transform:perspective(900px) rotateX(22deg) translateY(30px)}}
+#pg .slide.big{font-size:1.18rem}#pg .slide.big .sb p,#pg .slide.big .sb li{font-size:1.12em}
+/* labelled blocks */
+#pg .sb h5[data-k="explanation"]{color:#2563eb}#pg .sb h5[data-k="example"]{color:#0d9488}#pg .sb h5[data-k^="exam tip"]{color:#d97706}
+#pg .sb [data-k="explanation"]:not(h5){border-left:4px solid var(--dg5)}
+#pg .sb [data-k="example"]:not(h5):not(pre){background:color-mix(in srgb,var(--dg1) 11%,var(--p-cd));border-color:color-mix(in srgb,var(--dg1) 40%,var(--p-bd));border-left:4px solid var(--dg1)}
+#pg .sb [data-k^="exam tip"]:not(h5){background:color-mix(in srgb,var(--dg2) 14%,var(--p-cd));border-color:color-mix(in srgb,var(--dg2) 45%,var(--p-bd));border-left:4px solid var(--dg2);font-family:var(--fs);font-style:italic}
+#pg .sb [data-k^="exam tip"]:not(h5)::before{content:"💡 ";font-style:normal}
+#pg .sb ul:not([data-k="exam tip"]) li::marker{color:var(--ac,#2dd4bf)}
+#pg .sb pre{box-shadow:inset 3px 0 0 var(--ac,#2dd4bf)}
+#pg .nt{font-family:var(--fs);font-style:italic}
+/* diagrams */
+#pg .dgw{margin:0 0 16px;padding:12px;border-radius:16px;background:var(--dgf);border:1px dashed var(--p-bd);animation:up .5s both .1s}
+#pg svg.dg{display:block;width:100%;height:auto;max-height:260px}
+.dg .t{fill:var(--dgt);font:600 15px var(--fb)}.dg .t.s{font-size:14px}.dg .t.xs{font-size:12px}.dg .tb{font-weight:800;font-family:var(--fh)}.dg .tm{fill:var(--dgm);font-weight:500}.dg .big{font-size:26px}.dg .mono{font-family:var(--fm);font-size:13px}
+.dg .ax{stroke:var(--dgl);stroke-width:1.5;fill:none}.dg .none{display:none}
+.dg .f1,.dg .fq1{fill:color-mix(in srgb,var(--dg1) 24%,transparent);stroke:var(--dg1);stroke-width:2}.dg .f2,.dg .fq2{fill:color-mix(in srgb,var(--dg2) 26%,transparent);stroke:var(--dg2);stroke-width:2}
+.dg .f3,.dg .fq3{fill:color-mix(in srgb,var(--dg3) 24%,transparent);stroke:var(--dg3);stroke-width:2}.dg .f4,.dg .fq4{fill:color-mix(in srgb,var(--dg4) 24%,transparent);stroke:var(--dg4);stroke-width:2}
+.dg .f5,.dg .fq5{fill:color-mix(in srgb,var(--dg5) 24%,transparent);stroke:var(--dg5);stroke-width:2}
+.dg .fq1,.dg .fq2,.dg .fq3,.dg .fq4,.dg .fq5{fill-opacity:.35;stroke-opacity:.5}
+.dg .fq0{fill:var(--dgf);stroke:var(--p-bd);stroke-width:1.5}.dg .fh{fill:color-mix(in srgb,var(--dg5) 22%,transparent);stroke:var(--dg5);stroke-width:1.5}
+.dg .fbad{fill:color-mix(in srgb,var(--dg3) 28%,transparent);stroke:var(--dg3);stroke-width:2}.dg .fok{fill:color-mix(in srgb,var(--dg1) 28%,transparent);stroke:var(--dg1);stroke-width:2}
+.dg .tip{fill:var(--p-cd);stroke:var(--dg2);stroke-width:2}
+.dg .ln1,.dg .ln2,.dg .ln3{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.dg .ln1{stroke:var(--dg1)}.dg .ln2{stroke:var(--dg2)}.dg .ln3{stroke:var(--dg3)}.dg .resid{stroke-width:1.5;stroke-dasharray:3 3}
+.dg .ar{marker-end:none;stroke-dasharray:8 6;animation:dflow 1s linear infinite}
+.dg .dn{fill:none;stroke-width:26}.dg .s1{stroke:var(--dg1)}.dg .s2{stroke:var(--dg2)}.dg .s3{stroke:var(--dg3)}.dg .s4{stroke:var(--dg4)}.dg .s5{stroke:var(--dg5)}
+.dg .hm{fill:color-mix(in srgb,var(--c) var(--v),var(--dgf));stroke:var(--p-bd);stroke-width:1}
+.dg .wc1{fill:var(--dg1)}.dg .wc2{fill:var(--dg2)}.dg .wc3{fill:var(--dg3)}.dg .wc4{fill:var(--dg4)}.dg .wc5{fill:var(--dg5)}
+.dg .pk{fill:var(--dg3)}
+.dg .pop{animation:dpop .55s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--k,0)*80ms);transform-box:fill-box;transform-origin:center}
+.dg .gy{animation:dgy .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*90ms);transform-box:fill-box;transform-origin:bottom}
+.dg .gx{animation:dgx .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*90ms);transform-box:fill-box;transform-origin:left}
+.dg .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:ddr 1.6s .3s ease forwards}
+.dg .pulse{animation:dpulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dpop{from{opacity:0;transform:scale(.3)}}@keyframes dgy{from{transform:scaleY(0)}}@keyframes dgx{from{transform:scaleX(0)}}
+@keyframes ddr{to{stroke-dashoffset:0}}@keyframes dflow{to{stroke-dashoffset:-14}}@keyframes dpulse{50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.dg .pop,.dg .gy,.dg .gx,.dg .pulse,.dg .ar{animation:none}.dg .dr{animation:none;stroke-dashoffset:0}.dg .pk{display:none}#pg .slide[class*=" n"],#pg .slide[class*=" p"]{animation:none}}
+@media(max-width:820px){#pg .ctl button{padding:7px 11px;font-size:.82rem}}
+/* home: reveal + hover */
+.rvon .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rvon .rv.in{opacity:1;transform:none}
+.card{transition:transform .25s ease,box-shadow .25s ease}@media(hover:hover){.card:hover{transform:translateY(-4px)}}
+
+@media(min-width:1000px){
+#pg .slide.hasdg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:22px;align-content:start}
+#pg .slide.hasdg>.kick,#pg .slide.hasdg>h2,#pg .slide.hasdg>.nt{grid-column:1/-1}
+#pg .slide.hasdg>.dgw{grid-column:1;grid-row:3;align-self:start;position:sticky;top:0;margin:0}
+#pg .slide.hasdg>.sb{grid-column:2;grid-row:3;grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -839,15 +914,108 @@ const c=document.getElementById('cards');if(c&&typeof U!=='undefined')QZD.forEac
 :root:not([data-theme="dark"]) #pg .slide{box-shadow:0 24px 60px -24px var(--p-sh),0 0 40px -22px var(--ac,#0d9488),inset 0 3px 0 var(--ac,#0d9488)}
 }
 </style>
+<script id="dgmjs">
+(function(){
+const W=600,H=240;
+const svg=(b,h)=>`<svg class="dg" viewBox="0 0 ${W} ${h||H}" role="img" aria-hidden="true">${b}</svg>`;
+const T=(x,y,s,c,a)=>`<text x="${x}" y="${y}" class="t ${c||''}" text-anchor="${a||'middle'}">${s}</text>`;
+const R=(x,y,w,h,c,e)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="${c}" ${e||''}/>`;
+const C=(x,y,r,c,e)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}" ${e||''}/>`;
+const L=(a,b,c,d,cl)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${cl||'ax'}"/>`;
+const P=(d,c,e)=>`<path d="${d}" class="${c}" ${e||''}/>`;
+const AX=(x,y,w,h)=>L(x,y+h,x+w,y+h)+L(x,y,x,y+h);
+const sr=(s=>()=>(s=(s*16807)%2147483647)/2147483647);
+const pk=(d,dur,b)=>`<circle r="5" class="pk"><animateMotion dur="${dur||3}s" begin="${b||0}s" repeatCount="indefinite" path="${d}"/></circle>`;
+function chain(names,act,cl){const n=names.length,w=Math.min(96,(W-20-(n-1)*14)/n),g=(W-20-n*w)/(n-1);let s='',d='';
+names.forEach((nm,i)=>{const x=10+i*(w+g),on=act===i||act<0;s+=R(x,70,w,50,(on?'f':'fq')+cl[i%cl.length]+' pop',`style="--k:${i}"`)+T(x+w/2,100,nm,'tb s')+T(x+w/2,60,i+1,'tm s');if(i<n-1)s+=P(`M${x+w+2} 95H${x+w+g-2}`,'ln1 ar');});
+s+=pk(`M10 95H${W-10}`,4);
+return s+(act>=0?T(W/2,170,'You are here: stage '+(act+1)+' of '+n,'tb')+T(W/2,196,'The process is iterative, so you can go back to an earlier stage.','tm s'):T(W/2,170,'Each stage feeds the next. You can go back at any time.','tm s'));}
+function bars(v,lab,x0,y0,w,h,cl,k0){const m=Math.max(...v),n=v.length,bw=w/n*.62,g=w/n;let s=AX(x0,y0-h,w,h);v.forEach((a,i)=>{const bh=a/m*(h-8);s+=R(x0+g*i+(g-bw)/2,y0-bh,bw,bh,'f'+(Array.isArray(cl)?cl[i%cl.length]:cl)+' gy',`style="--k:${i+(k0||0)}"`)+T(x0+g*i+g/2,y0+14,lab[i],'tm s')});return s}
+function line(pts,x0,y0,w,h,cl,e){const mx=Math.max(...pts),mn=Math.min(...pts),n=pts.length;const xy=pts.map((p,i)=>[x0+i*w/(n-1),y0-(p-mn)/(mx-mn||1)*h]);return P('M'+xy.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L'),'ln'+cl+' dr',`pathLength="1" ${e||''}`)}
+function scat(pts,x0,y0,w,h,cl){return pts.map((p,i)=>C(x0+p[0]*w,y0-p[1]*h,4.2,'f'+cl+' pop',`style="--k:${i}"`)).join('')}
+function hist(v,x0,y0,w,h,cl){const m=Math.max(...v),g=w/v.length;let s=AX(x0,y0-h,w,h);v.forEach((a,i)=>s+=R(x0+g*i+1,y0-a/m*(h-6),g-2,a/m*(h-6),'f'+cl+' gy',`style="--k:${i}"`));return s}
+function bell(x0,y0,w,h,cl,sk){let d='';for(let i=0;i<=60;i++){const t=i/60,z=(t-.5)*6;let y=Math.exp(-z*z/2);if(sk)y=Math.exp(-Math.pow(z-sk*(t>.5?0:0)+sk*.0,2)/2)*(1);d+=(i?'L':'M')+(x0+t*w).toFixed(1)+' '+(y0-y*h).toFixed(1)}return d}
+function skew(x0,y0,w,h,m){let d='';for(let i=0;i<=80;i++){const t=i/80;let y;if(m==0)y=Math.exp(-Math.pow((t-.5)*6,2)/2);else if(m>0)y=Math.pow(t,1.2)*Math.exp(-t*7)*40;else y=Math.pow(1-t,1.2)*Math.exp(-(1-t)*7)*40;d+=(i?'L':'M')+(x0+t*w).toFixed(1)+' '+(y0-Math.min(1,y)*h).toFixed(1)}return d}
+function donut(parts,cx,cy,r,cl){let off=0,s='';const tot=parts.reduce((a,b)=>a+b,0),cir=2*Math.PI*r;parts.forEach((p,i)=>{const len=p/tot*cir;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" class="dn s${cl[i%cl.length]} pop" style="--k:${i};stroke-dasharray:${len-2} ${cir};stroke-dashoffset:${-off}"/>`;off+=len});return `<g transform="rotate(-90 ${cx} ${cy})">${s}</g>`}
+const tbl=(x,y,rows,cw,rh,hd,fills)=>rows.map((r,ri)=>r.map((c,ci)=>{const f=fills&&fills[ri+','+ci];return R(x+ci*cw,y+ri*rh,cw-3,rh-3,(ri===0&&hd?'fh':(f||'fq0'))+(f?' pop':''),f?`style="--k:${ri+ci}"`:'')+T(x+ci*cw+cw/2-1.5,y+ri*rh+rh/2+3,c,(ri===0&&hd?'tb':'')+' s')}).join('')).join('');
+
+const D=[];
+const add=(re,fn)=>D.push([re,fn]);
+/* ---- Unit I ---- */
+add(/^Data, Information, Insight/,()=>chain(['Data','Information','Insight','Decision'],-1,[1,5,2,3]));
+add(/^Types of Data/,()=>[['Structured','tables · CSV · SQL',1],['Semi-structured','JSON · XML',2],['Unstructured','text · images · video',3]].map((c,i)=>R(14+i*198,40,184,130,'f'+c[2]+' pop',`style="--k:${i}"`)+T(106+i*198,80,c[0],'tb')+T(106+i*198,108,c[1],'tm s')+[0,1,2].map(r=>R(34+i*198,126+r*12,144-(i*30)*(r%2)*0+(i==2?r*30:0),6,'fq'+c[2]+' gx',`style="--k:${i+r}"`)).join('')).join('')+T(W/2,205,'The visualization method depends on the type of data','tm s'));
+add(/^Attribute Types/,()=>[['Nominal','names, no order','1'],['Ordinal','ordered levels','2'],['Interval','equal steps, no true zero','3'],['Ratio','true zero','5']].map((c,i)=>R(20+i*140,150-i*30,128,60+i*30,'f'+c[2]+' gy',`style="--k:${i}"`)+T(84+i*140,176-i*30,c[0],'tb')+T(84+i*140,194-i*30,c[1],'tm xs')).join('')+T(W/2,30,'NOIR: each scale adds more power','tm s'));
+add(/Anscombe/,()=>{const X=[10,8,13,9,11,14,6,4,12,7,5],Y=[[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68],[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74],[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73],[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.5,5.56,7.91,6.89]],X4=[8,8,8,8,8,8,8,19,8,8,8];let s='';
+Y.forEach((y,k)=>{const ox=20+k*148,xs=k==3?X4:X;s+=AX(ox,40,128,130)+xs.map((x,i)=>C(ox+(x-3)/17*124,170-(y[i]-2)/11.5*124,3.6,'f'+(k+1)+' pop',`style="--k:${i}"`)).join('')+L(ox+(4-3)/17*124,170-(4-2)/11.5*124*0+0*1,ox,170,'none')+P(`M${ox+(3-3)/17*124+4} ${170-(3.0+.5*3-2)/11.5*124}L${ox+(20-3)/17*124} ${170-(3.0+.5*20-2)/11.5*124}`,'ln2 dr',`pathLength="1"`)+T(ox+64,32,['I','II','III','IV'][k],'tb s')});
+return s+T(W/2,205,'Same mean, variance, correlation (0.816) and line y = 3 + 0.5x','tb s')+T(W/2,224,'Four very different pictures: always plot your data','tm s')});
+const BN=['Q1','Q2','Q3','Q4'];
+add(/^Types: Comparison|^Bar chart and frequency|^Bar chart: Vertical/,()=>bars([42,70,55,88,64],['A','B','C','D','E'],50,190,500,150,[1,2,3,4,5])+T(W/2,22,'Compare values across categories','tm s'));
+add(/^Types: Trend|^Line chart: Trend/,()=>AX(50,40,500,150)+line([20,34,30,48,60,56,78,90],50,190,500,140,1)+line([10,18,25,22,38,44,52,60],50,190,500,140,2,'style="animation-delay:.4s"')+T(W/2,22,'Show change over time','tm s'));
+add(/^Types: Relationship|^Scatter plot: Reading/,()=>{const r=sr(7);const p=Array.from({length:28},(_,i)=>{const x=r();return [x,Math.min(.95,Math.max(.05,x*.8+.08+(r()-.5)*.25))]});return AX(50,40,500,150)+scat(p,60,185,480,140,2)+P('M60 175L540 62','ln1 dr','pathLength="1"')+T(W/2,22,'Relationship between two numbers: trend line','tm s')});
+add(/^Types: Distribution|^Histogram: Choosing bins/,()=>hist([3,6,11,17,24,28,22,15,9,5,2],50,190,500,150,3)+T(W/2,22,'How values are spread','tm s'));
+add(/^Types: Part-to-Whole|^Pie chart rules/,()=>donut([40,28,20,12],150,125,60,[1,2,3,4])+['Team A 40 %','Team B 28 %','Team C 20 %','Team D 12 %'].map((t,i)=>R(290,60+i*32,16,16,'f'+(i+1))+T(316,73+i*32,t,'s','start')).join('')+T(W/2,215,'Parts add up to 100 %. Use few slices.','tm s'));
+add(/^Types: Geographic/,()=>[[0,0,1],[1,0,3],[2,0,2],[0,1,4],[1,1,1],[2,1,3],[3,1,2],[1,2,2],[2,2,5],[3,2,1]].map((c,i)=>R(130+c[0]*86,40+c[1]*56,80,50,'f'+c[2]+' pop',`style="--k:${i}"`)).join('')+T(W/2,225,'Colour shows a value for each region (choropleth)','tm s'));
+add(/^Types: Dashboards/,()=>R(20,24,150,60,'f1 pop','style="--k:0"')+T(95,60,'KPI 12.4 k','tb')+R(180,24,150,60,'f2 pop','style="--k:1"')+T(255,60,'KPI +8 %','tb')+R(340,24,240,60,'f3 pop','style="--k:2"')+line([20,30,26,44,50,48,66],350,78,220,38,1)+R(20,94,260,120,'f4 pop','style="--k:3"')+bars([30,50,40,70],['a','b','c','d'],40,200,220,90,5,3)+R(290,94,290,120,'f5 pop','style="--k:4"')+donut([50,30,20],435,154,38,[1,2,3]));
+add(/^Visual Encodings|^Pre-attentive/,()=>[['Position',1],['Length',2],['Colour',3],['Size',4],['Shape',5]].map((e,i)=>{const x=20+i*115;return R(x,40,105,110,'fq0')+T(x+52,64,e[0],'tb s')+[()=>C(x+30,110,6,'f1 pop')+C(x+75,90,6,'f1 pop'),()=>R(x+20,125,18,15,'f2 gy')+R(x+46,105,18,35,'f2 gy')+R(x+72,85,18,55,'f2 gy'),()=>C(x+25,110,10,'f1')+C(x+55,110,10,'f3')+C(x+80,110,10,'f4'),()=>C(x+25,115,5,'f3')+C(x+50,112,9,'f3')+C(x+80,108,14,'f3'),()=>R(x+14,100,24,24,'f4')+C(x+62,112,12,'f4')+P(`M${x+80} 126L${x+92} 100L${x+104} 126Z`,'f4')][i]()}).join('')+T(W/2,185,'Choose encodings the eye reads fast (position and length are best)','tm s'));
+add(/^Workflow Overview/,()=>chain(['Acquire','Parse','Filter','Mine','Represent','Refine','Interact'],-1,[1,2,3,4,5,1,2]));
+add(/^Workflow (\d)/,t=>{const n=+t.match(/^Workflow (\d)/)[1]-1;return chain(['Acquire','Parse','Filter','Mine','Represent','Refine','Interact'],n,[1,2,3,4,5,1,2])});
+add(/^Tools: Python Libraries|^Python Setup/,()=>[['Matplotlib','base charts',1],['Seaborn','statistical plots',2],['Plotly','interactive',3]].map((c,i)=>R(40+i*180,70,160,62,'f'+c[2]+' pop',`style="--k:${i}"`)+T(120+i*180,100,c[0],'tb')+T(120+i*180,120,c[1],'tm s')).join('')+R(40,150,520,40,'f4 pop','style="--k:3"')+T(W/2,176,'pandas · NumPy · Jupyter notebook','tb s')+T(W/2,30,'Python plotting stack','tm s'));
+add(/^Import, Export and DataFrame/,()=>R(20,50,120,70,'f1 pop','style="--k:0"')+T(80,82,'data.csv','tb')+T(80,102,'read_csv()','tm s mono')+P('M145 85H215','ln1 ar')+R(220,40,160,100,'f2 pop','style="--k:1"')+tbl(230,50,[['id','mark'],['1','78'],['2','91']],70,26,true)+P('M385 85H455','ln1 ar')+R(460,50,120,70,'f3 pop','style="--k:2"')+T(520,82,'out.xlsx','tb')+T(520,102,'to_excel()','tm s mono')+pk('M145 85H455',3.5)+T(W/2,185,'import pandas as pd  →  DataFrame  →  export','tm s mono'));
+/* ---- Unit II ---- */
+add(/^Significance of EDA|^Performing EDA/,()=>chain(['Collect','Understand','Clean','Analyze','Visualize'],-1,[1,2,3,4,5]));
+add(/^Step (\d)/,t=>chain(['Collect','Understand','Clean','Analyze','Visualize'],+t.match(/^Step (\d)/)[1]-1,[1,2,3,4,5]));
+add(/^EDA: Univariate/,()=>[['Univariate','one variable',()=>hist([2,5,9,6,3],40,170,120,80,1)],['Bivariate','two variables',()=>scat([[.1,.2],[.3,.4],[.5,.45],[.7,.7],[.85,.8],[.4,.3]],40,170,120,80,2)],['Multivariate','three or more',()=>scat([[.1,.2],[.3,.4],[.5,.45],[.7,.7]],40,170,120,80,3)+C(150,100,6,'f4')+C(70,130,9,'f5')]].map((c,i)=>`<g transform="translate(${i*190+10} 0)">`+R(0,30,170,150,'fq0')+T(85,52,c[0],'tb s')+T(85,70,c[1],'tm xs')+c[2]()+'</g>').join(''));
+add(/Detecting missing|Dropping missing|Filling missing|Types of missing|missing values/,()=>{const rows=[['id','age','city'],['1','24','Chennai'],['2','NaN','Madurai'],['3','31','NaN'],['4','NaN','Trichy']];return tbl(30,30,rows,100,34,true,{'2,1':'fbad','3,2':'fbad','4,1':'fbad'})+P('M350 100H420','ln1 ar')+tbl(430,30,[['age','city'],['24','Chennai'],['27','Madurai'],['31','Salem'],['27','Trichy']],70,34,true,{'2,0':'fok','3,1':'fok','4,0':'fok'})+T(190,230,'isnull().sum() finds gaps','tm s mono')+T(465,230,'fillna() / dropna() fixes them','tm s mono')});
+add(/outliers|Box plot: Reading|five-number|Box plot$/,()=>{const y=100;return L(60,y,540,y)+R(180,70,200,60,'f1 pop','style="--k:0"')+L(280,70,280,130,'ln2')+L(110,y,180,y,'ln1')+L(380,y,450,y,'ln1')+L(110,85,110,115)+L(450,85,450,115)+C(510,y,5,'f3 pop','style="--k:2"')+C(40,y,5,'f3 pop','style="--k:3"')+T(110,150,'min','tm s')+T(180,150,'Q1','tb s')+T(280,150,'median','tb s')+T(380,150,'Q3','tb s')+T(450,150,'max','tm s')+T(510,150,'outlier','tb s')+T(W/2,205,'IQR = Q3 − Q1  ·  outlier if beyond Q1 − 1.5 IQR or Q3 + 1.5 IQR','tm s')});
+add(/Grouping and aggregating/,()=>tbl(20,30,[['city','sales'],['A','10'],['B','20'],['A','30'],['B','40']],70,32,true,{'1,0':'f1','3,0':'f1','2,0':'f2','4,0':'f2'})+P('M175 100H225','ln1 ar')+R(235,30,120,60,'f1 pop','style="--k:1"')+T(295,56,'A: 10, 30','tb s')+R(235,100,120,60,'f2 pop','style="--k:2"')+T(295,126,'B: 20, 40','tb s')+P('M360 100H410','ln1 ar')+tbl(420,50,[['city','mean'],['A','20'],['B','30']],80,32,true)+T(W/2,205,'Split  →  Apply  →  Combine   (groupby + mean)','tb s'));
+add(/Merging and joining/,()=>tbl(20,40,[['id','name'],['1','Asha'],['2','Ravi']],70,32,true,{'1,0':'f1','2,0':'f2'})+tbl(20,140,[['id','mark'],['1','88'],['2','74']],70,32,true,{'1,0':'f1','2,0':'f2'})+P('M175 80L250 110','ln1 ar')+P('M175 170L250 130','ln1 ar')+tbl(260,70,[['id','name','mark'],['1','Asha','88'],['2','Ravi','74']],90,32,true,{'1,0':'f1','2,0':'f2'})+T(400,220,'pd.merge(a, b, on="id")','tm s mono'));
+add(/Pearson and Spearman|Scatter plot: Correlation|Correlation is not/,()=>{const r=sr(3),g=(k)=>Array.from({length:14},(_,i)=>{const x=r();return [x,Math.min(.95,Math.max(.05,k>0?x*.9+.05+(r()-.5)*.15:k<0?.95-x*.9+(r()-.5)*.15:r()))]});return [['r ≈ +1',1],['r ≈ 0',0],['r ≈ −1',-1]].map((c,i)=>`<g>`+AX(30+i*190,50,150,120)+scat(g(c[1]),30+i*190+6,166,138,108,[1,2,3][i])+T(105+i*190,34,c[0],'tb')+`</g>`).join('')+T(W/2,205,'Correlation measures a linear link. It does not prove cause.','tm s')});
+add(/Pearson/,()=>'');
+/* ---- Unit III ---- */
+add(/central tendency|Mean in detail|Median and quartiles|Mode and bimodal/,()=>L(40,120,560,120)+[2,3,3,4,5,6,9].map((v,i)=>C(70+v*50,120-(i&&[2,3,3,4,5,6,9][i-1]===v?18:0),8,'f'+(v===3?3:v===9?2:1)+' pop',`style="--k:${i}"`)).join('')+T(70+4.57*50,170,'mean 4.57','tb s')+T(70+4*50,200,'median 4  ·  mode 3','tb s')+P(`M${70+4.57*50} 140V158`,'ln2')+T(W/2,30,'Data: 2 3 3 4 5 6 9','tm s')+T(W/2,52,'Outlier 9 pulls the mean to the right','tm s'));
+add(/Skewness/,()=>[['Negative skew',-1,'1'],['Symmetric',0,'2'],['Positive skew',1,'3']].map((c,i)=>P(skew(20+i*195,160,170,100,c[1])+`L${190+i*195} 160Z`,'f'+c[2]+' pop',`style="--k:${i}"`)+L(20+i*195,160,190+i*195,160)+T(105+i*195,190,c[0],'tb s')).join('')+T(W/2,222,'Tail direction gives the name of the skew','tm s'));
+add(/Normal distribution|Kurtosis|Density plot|Measuring dispersion|Variance and standard/,()=>{let d=bell(60,190,480,140,1);return P(d+'L540 190L60 190Z','f1 pop','style="--k:0"')+P(d,'ln1 dr','pathLength="1"')+L(300,50,300,190,'ax')+[[-1,'68 %'],[-2,'95 %'],[-3,'99.7 %']].map((a,i)=>L(300+a[0]*-80*-1*0,0,0,0,'none')).join('')+T(300,215,'mean','tb s')+T(220,215,'−1σ','tm s')+T(380,215,'+1σ','tm s')+T(140,215,'−2σ','tm s')+T(460,215,'+2σ','tm s')+T(300,34,'68 % within 1σ · 95 % within 2σ · 99.7 % within 3σ','tb s')});
+add(/Bar chart versus histogram/,()=>[['Bar chart','categories, gaps',1],['Histogram','numbers in bins, no gaps',3]].map((c,i)=>`<g>`+(i?hist([4,9,15,22,16,9,4],40+i*290,180,230,110,c[2]):bars([40,70,55,30],['A','B','C','D'],40,180,230,110,[1,2,3,4]))+T(155+i*290,36,c[0],'tb')+T(155+i*290,205,c[1],'tm s')+`</g>`).join(''));
+add(/Matplotlib: Figure|Matplotlib: Labels|Matplotlib: Bar|Matplotlib/,()=>R(30,20,540,200,'fq0')+T(300,40,'Figure  (plt.figure)','tb s')+R(90,56,420,140,'f1 pop','style="--k:0"')+AX(110,70,380,110)+line([10,30,24,48,60,50,78],110,170,380,90,2)+T(300,210,'x label','tm s')+T(60,125,'y label','tm s')+T(430,76,'Legend','tb xs')+T(300,62,'Axes · title','tb xs'));
+add(/Scatter plot: Overplotting/,()=>{const r=sr(9);return AX(50,40,500,150)+Array.from({length:70},(_,i)=>C(250+(r()-.5)*160,115+(r()-.5)*70,5,'f1',`style="opacity:.35"`)).join('')+T(W/2,215,'Too many overlapping points: use alpha, smaller points or hexbin','tm s')});
+add(/Line chart: Trend|Time series: Trend|Decomposition|Lag plots|seasonality/,()=>AX(40,30,520,160)+line([30,40,36,52,60,54,72,84,76,95,104,96],40,190,520,150,1)+P('M40 160L560 62','ln2 dr','pathLength="1" style="animation-delay:.5s;stroke-dasharray:.04 .02"')+T(300,22,'trend + seasonality + noise','tm s')+T(300,215,'The dashed line is the trend; ups and downs repeating are seasonality','tm s'));
+/* ---- Unit IV ---- */
+add(/Violin plot/,()=>P('M300 30C360 30 400 60 400 90C400 120 360 130 300 170C240 130 200 120 200 90C200 60 240 30 300 30Z','f4 pop','style="--k:0"')+R(290,60,20,70,'f1')+L(300,40,300,160,'ln2')+C(300,95,4,'f3')+T(300,200,'Violin = box plot + density shape','tb s')+T(300,220,'Width shows how many values are there','tm s'));
+add(/Regression/,()=>{const r=sr(5),p=Array.from({length:12},(_,i)=>{const x=.05+i*.08;return [x,Math.min(.95,Math.max(.05,x*.85+.1+(r()-.5)*.3))]});return AX(50,30,500,160)+p.map((a,i)=>L(60+a[0]*480,185-a[1]*140,60+a[0]*480,185-(a[0]*.85+.1)*140,'ln3 resid')).join('')+scat(p,60,185,480,140,2)+P('M60 171L540 52','ln1 dr','pathLength="1"')+T(W/2,22,'Least squares: the line that makes the squared residuals smallest','tm s')+T(W/2,215,'y = a + b x   ·   red lines are residuals','tb s')});
+add(/Heatmap/,()=>{const v=[[1,.8,.2,-.3],[.8,1,.1,-.5],[.2,.1,1,.6],[-.3,-.5,.6,1]],nm=['A','B','C','D'];let s='';v.forEach((r,i)=>r.forEach((x,j)=>{s+=R(190+j*50,40+i*34,46,30,'hm pop',`style="--k:${i+j};--c:var(${x<0?'--dg3':'--dg1'});--v:${Math.round(Math.abs(x)*85+10)}%"`)+T(213+j*50,60+i*34,x.toFixed(1),'tb xs')}));nm.forEach((n,i)=>s+=T(176,60+i*34,n,'tm s','end')+T(213+i*50,34,n,'tm s'));return s+T(W/2,210,'Colour intensity = strength of correlation (−1 to +1)','tm s')});
+add(/Treemap/,()=>[[20,30,280,170,1],[304,30,150,100,2],[458,30,122,100,3],[304,134,276,66,4]].map((c,i)=>R(c[0],c[1],c[2],c[3],'f'+c[4]+' pop',`style="--k:${i}"`)+T(c[0]+c[2]/2,c[1]+c[3]/2+4,['45 %','25 %','15 %','15 %'][i],'tb')).join('')+T(W/2,222,'Area = size of the category','tm s'));
+add(/Bar chart: Grouped|Bar chart: Stacked|Bar chart: Averages|Bar chart: Count/,t=>{if(/Stacked/.test(t))return AX(50,40,500,150)+[40,60,50,75].map((a,i)=>R(80+i*115,190-a*1.7,70,a*1.1,'f1 gy',`style="--k:${i}"`)+R(80+i*115,190-a*.6,70,a*.6,'f2 gy',`style="--k:${i+1}"`)).join('')+T(W/2,22,'Stacked: parts of a total','tm s');return AX(50,40,500,150)+[[40,55],[62,48],[50,70],[75,60]].map((a,i)=>R(70+i*120,190-a[0]*1.8,40,a[0]*1.8,'f1 gy',`style="--k:${i}"`)+R(114+i*120,190-a[1]*1.8,40,a[1]*1.8,'f2 gy',`style="--k:${i+1}"`)).join('')+T(W/2,22,'Grouped: side by side comparison','tm s')});
+add(/Plotly/,()=>AX(50,40,500,150)+line([20,45,35,70,60,88],50,190,500,130,3)+C(330,92,7,'f2 pulse')+R(345,62,130,52,'tip pop','style="--k:2"')+T(410,84,'Month: May','tb xs')+T(410,102,'Sales: 70','tm xs')+T(W/2,22,'Hover, zoom, pan and click the legend','tm s')+T(W/2,215,'px.line(df, x, y)  →  interactive figure','tm s mono'));
+add(/Seaborn/,()=>[['Axes-level','one plot on one Axes','sns.boxplot(ax=ax)',1],['Figure-level','whole grid, facets','sns.catplot / relplot',2]].map((c,i)=>R(30+i*280,50,250,120,'f'+c[3]+' pop',`style="--k:${i}"`)+T(155+i*280,90,c[0],'tb')+T(155+i*280,114,c[1],'tm s')+T(155+i*280,144,c[2],'tm s mono')).join(''));
+/* ---- Unit V ---- */
+add(/Word clouds|Word frequency|Text data/,()=>[['data',46,300,100,1],['chart',34,170,140,2],['visual',30,420,150,3],['insight',26,230,60,4],['trend',22,480,80,5],['plot',24,110,80,2],['axis',20,330,180,1],['colour',22,190,195,3],['bar',20,455,205,4]].map((w,i)=>`<text x="${w[2]}" y="${w[3]}" class="t tb wc${w[4]} pop" style="--k:${i};font-size:${w[1]}px" text-anchor="middle">${w[0]}</text>`).join(''));
+add(/Misleading axes/,()=>[['Truncated axis',50,1],['Full axis (honest)',0,3]].map((c,i)=>{const x0=40+i*290;return AX(x0,40,230,140)+R(x0+40,c[1]?180-90:180-30,50,c[1]?90:30,'f'+c[2]+' gy',`style="--k:0"`)+R(x0+130,c[1]?180-125:180-45,50,c[1]?125:45,'f'+c[2]+' gy',`style="--k:1"`)+T(x0+115,32,c[0],'tb s')+T(x0+115,200,c[1]?'looks like 3× growth':'real change is small','tm s')}).join(''));
+add(/Rolling mean|smoothing|Line plots and resampling|Dates in pandas/,()=>{const r=sr(11),n=Array.from({length:30},(_,i)=>50+i*1.3+(r()-.5)*30),sm=n.map((_,i)=>{const a=n.slice(Math.max(0,i-4),i+1);return a.reduce((x,y)=>x+y,0)/a.length});return AX(40,30,520,160)+line(n,40,190,520,140,3,'style="opacity:.55"')+line(sm,40,190,520,140,1)+T(W/2,22,'Rolling mean smooths the noise','tm s')+T(W/2,215,'df["s"].rolling(5).mean()','tm s mono')});
+add(/Choropleth|Spatial data: Points|Point maps|Heat maps and density|Coordinates/,t=>/Point maps/.test(t)?R(40,30,520,170,'fq0')+[[120,90],[240,140],[330,70],[450,150],[400,100],[180,170]].map((p,i)=>C(p[0],p[1],7,'f3 pop pulse',`style="--k:${i}"`)).join('')+T(W/2,222,'Points at (latitude, longitude)','tm s'):[[0,0,2],[1,0,4],[2,0,1],[3,0,3],[0,1,5],[1,1,3],[2,1,4],[3,1,2],[1,2,1],[2,2,5]].map((c,i)=>R(130+c[0]*86,30+c[1]*58,80,52,'f'+c[2]+' pop',`style="--k:${i}"`)).join('')+T(W/2,222,'Region colour = value (choropleth)','tm s'));
+add(/Wrong chart|Colour overload|Cherry|Common mistakes|Evaluating|Ethics/,()=>[['Honest axis',1],['Right chart',2],['Clear colour',3],['Full context',4],['Accessible',5]].map((c,i)=>R(20+i*113,70,105,70,'f'+c[1]+' pop',`style="--k:${i}"`)+T(72+i*113,110,c[0],'tb s')+T(72+i*113,160,'✓','tb big')).join('')+T(W/2,205,'A good chart is honest, clear and accessible','tm s'));
+add(/Dashboards and business|Interactive and web|AI-assisted/,()=>R(20,24,170,60,'f1 pop','style="--k:0"')+R(200,24,170,60,'f2 pop','style="--k:1"')+R(380,24,200,60,'f3 pop','style="--k:2"')+R(20,94,350,120,'f4 pop','style="--k:3"')+line([30,50,40,70,60,90,80],36,200,320,80,1)+R(380,94,200,120,'f5 pop','style="--k:4"')+donut([50,30,20],480,154,36,[1,2,3])+pk('M20 60H580',4));
+
+function find(title){const t=String(title).trim();for(const [re,fn] of D){if(re.test(t)){const b=fn(t);if(b)return b}}return ''}
+window.DGM={
+ html(t){const b=find(t);return b?`<div class="dgw">${svg(b)}</div>`:''},
+ after(root){
+  root.classList.toggle('hasdg',!!root.querySelector('.dgw'));
+  root.querySelectorAll('.dg .pop,.dg .gy,.dg .gx').forEach((e,i)=>{if(!e.style.getPropertyValue('--k'))e.style.setProperty('--k',i)});
+  let k='';root.querySelectorAll('.sb>*').forEach(e=>{if(e.tagName==='H5'){k=e.textContent.trim().toLowerCase();e.dataset.k=k}else e.dataset.k=k});
+ }
+};
+})();
+
+</script>
 <script>
 (function(){
 const R=['I','II','III','IV','V'],$=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let DK=[];try{DK=JSON.parse($('#dkdata').textContent)}catch(x){}
 const pg=document.createElement('div');pg.id='pg';
-pg.innerHTML='<canvas id="pgc"></canvas><div class="pgt"><a class="home" href="#units">⌂ Course home</a><b id="pgh"></b><span class="tabs" id="pgtabs"></span></div><div class="pgm"><aside class="pgs" id="pgs"></aside><section class="pgw"><div class="stage" id="pgst"><article class="slide" id="sl"></article></div><div class="ctl"><button id="pp" type="button">◁ Prev</button><b id="pc"></b><button id="pn" class="pri" type="button">Next ▷</button><select id="pj" aria-label="Jump to slide"></select><button id="pa" type="button">Answers &amp; notes</button><button id="pf" type="button">Full screen</button></div></section></div>';
+pg.innerHTML='<canvas id="pgc"></canvas><div class="pgt"><a class="home" href="#units">⌂ Course home</a><b id="pgh"></b><span class="tabs" id="pgtabs"></span></div><div class="pgm"><aside class="pgs" id="pgs"></aside><section class="pgw"><div class="tprog"><i id="tpi"></i></div><div class="stage" id="pgst"><article class="slide" id="sl"></article></div><div class="ctl"><button id="pp" type="button">◁ Prev</button><b id="pc"></b><button id="pn" class="pri" type="button">Next ▷</button><select id="pj" aria-label="Jump to slide"></select><button id="pauto" type="button" title="Auto-play slides">▶ Auto</button><button id="pbig" type="button" title="Bigger text">Aa</button><button id="pa" type="button">Answers &amp; notes</button><button id="pf" type="button">Full screen</button></div></section></div>';
 document.body.appendChild(pg);
-const sl=$('#sl'),cur={i:-1,k:'',a:0};let ans=false,key='';
+const sl=$('#sl'),cur={i:-1,k:'',a:0};let ans=false,key='',big=false,autoT=null;
 const deck=i=>DK.find(d=>d.name==='Unit '+R[i]+' · Topic-wise study deck');
 const route=()=>{const m=location.hash.match(/^#\/u\/([0-4])\/(l|x|t|q|z)(?:\/(\d+))?$/);return m?{i:+m[1],k:m[2],a:m[3]===undefined?0:+m[3]}:null};
 const CODE=/^(import |from \w+ import|#|print\(|df[\.\[ =]|plt\.|sns\.|library\(|ggplot\()/;
@@ -875,9 +1043,12 @@ const S=D.s,j=Math.max(0,Math.min(S.length-1,r.a)),s=S[j];cur.a=j;ans=false;
 const k2=r.i+'l';if(key!==k2){key=k2;$('#pgs').innerHTML='<h6>LESSONS</h6>'+S.map((x,n)=>'<button type="button" data-j="'+n+'"><i>'+(n+1)+'</i><span>'+E(x.t)+'</span></button>').join('');$('#pj').innerHTML=S.map((x,n)=>'<option value="'+n+'">'+(n+1)+'. '+E(x.t.slice(0,40))+'</option>').join('')}
 document.querySelectorAll('#pgs button').forEach(b=>{const on=+b.dataset.j===j;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest'})});$('#pj').value=j;
 $('#pc').textContent='Slide '+(j+1)+' / '+S.length;$('#pa').textContent='Answers & notes';
-sl.className='slide';void sl.offsetWidth;if(!rm)sl.classList.add(dir<0?'go-p':'go-n');
-sl.innerHTML='<div class="kick">Unit '+R[r.i]+' · '+(j+1)+' / '+S.length+'</div><h2>'+E(s.t)+'</h2><div class="sb">'+blocks(s)+'</div><div class="nt" id="nt" hidden>'+(s.n?E(s.n):'No answers or notes on this slide.')+'</div>';
-sl.scrollTop=0;if(T)T.fill()}
+sl.className='slide'+(big?' big':'');void sl.offsetWidth;if(!rm)sl.classList.add((dir<0?'p':'n')+(j%4));
+sl.innerHTML='<div class="kick">Unit '+R[r.i]+' · '+(j+1)+' / '+S.length+'</div><h2>'+E(s.t)+'</h2>'+(window.DGM?DGM.html(s.t):'')+'<div class="sb">'+blocks(s)+'</div><div class="nt" id="nt" hidden>'+(s.n?E(s.n):'No answers or notes on this slide.')+'</div>';
+sl.scrollTop=0;if(T)T.fill();if(window.DGM)DGM.after(sl);const tp=$('#tpi');if(tp)tp.style.width=((j+1)*100/S.length)+'%'}
+function stopAuto(){clearInterval(autoT);autoT=null;const b=$('#pauto');b.textContent='▶ Auto';b.classList.remove('run','on')}
+$('#pauto').onclick=()=>{if(autoT){stopAuto();return}const b=$('#pauto');b.textContent='⏸ Pause';b.classList.add('run','on');autoT=setInterval(()=>{if(cur.k!=='l'||!pg.classList.contains('on')){stopAuto();return}const n=deck(cur.i).s.length;if(cur.a>=n-1){stopAuto();return}go(cur.a+1,1)},12000)};
+$('#pbig').onclick=()=>{big=!big;sl.classList.toggle('big',big);$('#pbig').classList.toggle('on',big)};
 $('#pp').onclick=()=>go(cur.a-1,-1);$('#pn').onclick=()=>go(cur.a+1,1);
 $('#pj').onchange=e=>go(+e.target.value);
 $('#pgs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j)};
@@ -1059,5 +1230,14 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!st())show
 addEventListener('appinstalled',()=>{dp=null;show(false)});
 })();
 </script>
+<script id="rvjs">
+(function(){try{if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const els=[...document.querySelectorAll('section h2,#cards .card,#dvsum,.kv>*,.deck,.gl')];if(!els.length)return;document.documentElement.classList.add('rvon');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%6)*60+'ms';io.observe(e)});
+setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')}),400)}catch(x){}})();
+</script>
 </body>
 </html>
+
+successfully downloaded text file (SHA: 55bfab1d66052685459fcf3c518383de3aa36c0f)
